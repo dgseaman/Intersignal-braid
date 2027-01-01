@@ -1,0 +1,24 @@
+[Unit]
+Description=Intersignal Folio connection rendezvous
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=braidfolio
+Group=braidfolio
+UMask=0077
+StateDirectory=braid-folio
+StateDirectoryMode=0700
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/braid-folio/venv/bin/python -m braid_client.folio_rendezvous --root /var/lib/braid-folio --base-url https://connect.intersignal.org --download-url https://intersignal.org/braid --bind 127.0.0.1 --port 8766
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/braid-folio
+
+[Install]
+WantedBy=multi-user.target

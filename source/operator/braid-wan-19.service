@@ -1,0 +1,28 @@
+[Unit]
+Description=Intersignal Braid 1.9 managed encrypted relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=braid-wan
+Group=braid-wan
+WorkingDirectory=/var/lib/intersignal-braid-wan
+ExecStart=/opt/intersignal-braid-wan/1.9.2/venv/bin/python -m braid_client.wan_relay --state /var/lib/intersignal-braid-wan serve --bind 127.0.0.1 --port 8765
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/intersignal-braid-wan
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+MemoryMax=768M
+TasksMax=96
+LimitNOFILE=1024
+
+[Install]
+WantedBy=multi-user.target

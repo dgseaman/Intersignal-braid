@@ -1,0 +1,27 @@
+# Braid 2.6 Preview native build inputs. Mac arm64 runtime: stock CPython 3.12.13.
+# Install on the target OS; native outputs cannot be cross-built.
+pip==25.0.1
+setuptools==84.0.0
+build==1.6.1
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.8
+altgraph==0.17.5
+packaging==26.3
+numpy==2.3.5
+cryptography==46.0.4
+jsonschema==4.26.0
+attrs==26.1.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==2026.5.1
+cffi==2.0.0
+pycparser==3.11
+certifi==2026.10.19
+typing-extensions==4.16.0
+opencv-python-headless==5.0.0.93
+bleak==3.0.2
+macholib==1.16.4; sys_platform == "darwin"
+pyobjc-core==12.2.2; sys_platform == "darwin"
+pyobjc-framework-Cocoa==12.2.2; sys_platform == "darwin"
+pyobjc-framework-CoreBluetooth==12.2.2; sys_platform == "darwin"
+pyobjc-framework-libdispatch==12.2.2; sys_platform == "darwin"

@@ -1,0 +1,6 @@
+# Dedicated first-party host example. Set DNS to the chosen server first.
+# This is separate from the Managed WAN relay configuration.
+connect.intersignal.org {
+    reverse_proxy 127.0.0.1:8766
+    # No access-log directive: avoid retaining visitor IPs and referral URLs.
+}

@@ -1,0 +1,15 @@
+.folio-modal{width:min(780px,calc(100vw - 24px));max-height:90vh}
+.folio-panel{border:1px solid rgba(150,180,170,.28);border-radius:10px;padding:18px;margin:18px 0}
+.folio-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.folio-head h3{margin:0}
+.folio-request{border-top:1px solid rgba(150,180,170,.28);padding:16px 0}
+.folio-request h4{margin:0 0 8px}
+.folio-request .btn{margin:8px 8px 0 0}
+.folio-check{display:flex;align-items:flex-start;gap:9px;margin:9px 0;line-height:1.4}
+.folio-check input{margin-top:3px}
+.folio-note{padding:10px 12px;border-left:2px solid currentColor;white-space:pre-wrap;overflow-wrap:anywhere}
+.folio-card-review{border:1px solid rgba(150,180,170,.4);border-radius:8px;padding:14px;margin-top:12px}
+#folioReferral textarea{width:100%;margin-top:8px}
+#folioStatus{padding:10px 14px;margin:12px 0;color:#f0c59a;border:1px solid #b78a58;border-radius:6px}
+
+.folio-link-row{display:flex;gap:10px;margin:10px 0 18px;align-items:center}.folio-link-row input{flex:1;min-width:0}.folio-link-row .btn{flex:none}.folio-state{font-size:13px;color:#dac5ee}.folio-success{border-left:2px solid #acc4a0;padding:8px 12px}.folio-steps{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.folio-steps span{padding:5px 10px;border:1px solid #766287;border-radius:20px;font-size:11px;opacity:.6}.folio-steps span.is-done{opacity:1;border-color:#9ebc97;color:#d1e5c5}.folio-request details{overflow-wrap:anywhere;margin:12px 0}.folio-request textarea{width:100%}@media(max-width:600px){.folio-link-row{align-items:stretch;flex-direction:column}}

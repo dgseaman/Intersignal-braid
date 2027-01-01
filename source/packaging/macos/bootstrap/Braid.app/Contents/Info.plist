@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDisplayName</key><string>Braid</string>
+  <key>CFBundleExecutable</key><string>Braid</string>
+  <key>CFBundleIdentifier</key><string>ai.intersignal.braid</string>
+  <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+  <key>CFBundleName</key><string>Braid</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>1.6.1</string>
+  <key>CFBundleVersion</key><string>16101</string>
+  <key>LSMinimumSystemVersion</key><string>13.0</string>
+  <key>LSUIElement</key><false/>
+  <key>NSCameraUsageDescription</key><string>Braid can use the camera for explicit optical QR transport when you choose the camera receiver.</string>
+  <key>NSLocalNetworkUsageDescription</key><string>Braid can discover and exchange signed state with nodes on your local network when you explicitly enable LAN transport.</string>
+  <key>NSBluetoothAlwaysUsageDescription</key><string>Braid can scan for nearby BLE discovery hints only when you explicitly start local sensing.</string>
+</dict>
+</plist>

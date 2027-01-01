@@ -1,0 +1,17 @@
+# Example only. Do NOT replace an existing configuration or a TCP/SNI relay.
+# Merge this host/route deliberately with your current HTTPS reverse proxy.
+relay.intersignal.org {
+    tls {
+        protocols tls1.3
+    }
+    @braid path /braid/v1/*
+    handle @braid {
+        request_body {
+            max_size 16MB
+        }
+        reverse_proxy 127.0.0.1:8765
+    }
+    handle {
+        respond "Braid managed relay" 200
+    }
+}

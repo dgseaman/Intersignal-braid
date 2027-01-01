@@ -1,0 +1,16 @@
+# Braid v1.6.1rc1 standalone macOS release inputs.
+# Built with CPython 3.12.10; exact direct versions are release-blocking.
+pip==26.1.2
+setuptools==83.0.0
+build==1.5.1
+numpy==2.5.1
+cryptography==49.0.0
+jsonschema==4.26.0
+bleak==3.0.2
+opencv-python-headless==4.13.0.92
+pyinstaller==6.21.0
+pyinstaller-hooks-contrib==2026.6
+altgraph==0.17.5
+macholib==1.16.4
+pyobjc-core==12.2.1; sys_platform == "darwin"
+pyobjc-framework-CoreBluetooth==12.2.1; sys_platform == "darwin"

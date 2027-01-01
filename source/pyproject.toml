@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "braid-client"
+version = "2.6.1"
+description = "Braid 2.6 preview: Observe comparisons, Braid Drop, local AI chat, scoped MCP proposals, human-reviewed handoffs, recoverable capsule revisions, reviewed context planning, portable memory containers, and Folio"
+readme = "packaging/public/README.md"
+requires-python = ">=3.10,<3.14"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+authors = [
+    {name = "Intersignal LLC", email = "dev@intersignal.org"}
+]
+dependencies = [
+    "numpy>=1.20.0",
+    "cryptography>=42.0.0",
+    "jsonschema>=4.18.0",
+]
+
+[project.optional-dependencies]
+camera = ["opencv-python-headless>=4.8"]
+sensing = ["bleak>=0.22"]
+full = ["opencv-python-headless>=4.8", "bleak>=0.22"]
+test = ["pytest>=8,<10", "playwright==1.62.0"]
+dev = ["pytest>=8,<10", "playwright==1.62.0", "build>=1.2", "opencv-python-headless>=4.8", "bleak>=0.22"]
+
+[project.scripts]
+braid-client = "braid_client.cli:main"
+braid-relay = "braid_client.wan_relay:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["braid_client*", "folio*"]
+exclude = ["folio_tests*"]
+
+[tool.setuptools.package-data]
+braid_client = ["static/*", "config/*.json"]
+
+folio = ["static/*"]

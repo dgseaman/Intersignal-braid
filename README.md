@@ -8,20 +8,20 @@ Braid is a free, local-first AI workspace for running your own models, inspectin
 
 Bring an existing Ollama, LM Studio, vLLM or other OpenAI-compatible inference server. Model weights and inference servers are not bundled.
 
-[Download Braid](https://intersignal.org/#download) · [2.6 beta source](https://drive.google.com/file/d/1x1HiE8AJlFHpAcNm0Mt--Ve3gCrL3Tju/view?usp=drivesdk) · [Report an issue](https://github.com/dgseaman/Intersignal-braid/issues)
+[Download Braid](https://intersignal.org/#download) · [Browse 2.6.1 source](source/) · [2.6.1 downloads](releases/2.6.1/) · [Report an issue](https://github.com/dgseaman/Intersignal-braid/issues)
 
-## Quick start — 2.6.0b1
+## Quick start — 2.6.1 engineering beta
 
 **Requirements:** Python 3.10–3.13 and an existing model server with at least one model available. Local inference does not require a Braid account or subscription.
 
-Download the [Python wheel](https://drive.google.com/file/d/13_DNkf_7artb1OzkK_eaWxpsuggCqprK/view?usp=drivesdk) into a dedicated folder. Open a terminal in that folder.
+Download the [Python wheel](releases/2.6.1/braid_client-2.6.1-py3-none-any.whl?raw=true) into a dedicated folder. Open a terminal in that folder.
 
 **macOS / Linux**
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install ./braid_client-2.6.0b1-py3-none-any.whl
+python -m pip install ./braid_client-2.6.1-py3-none-any.whl
 python -m braid_client.preview20 --profile .braid-2.6-preview --port 0 --open
 ```
 
@@ -29,13 +29,21 @@ python -m braid_client.preview20 --profile .braid-2.6-preview --port 0 --open
 
 ```powershell
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install .\braid_client-2.6.0b1-py3-none-any.whl
+.\.venv\Scripts\python.exe -m pip install .\braid_client-2.6.1-py3-none-any.whl
 .\.venv\Scripts\python.exe -m braid_client.preview20 --profile .braid-2.6-preview --port 0 --open
 ```
 
 The workspace opens in your browser on the local loopback interface. Use a new, dedicated profile; do not point the beta at your stable installation. Exit via **Settings & tools → Quit** (closing the browser alone does not stop Braid). The Python wheel uses a separate dependency environment and pip may need internet access to install dependencies.
 
-**Apple silicon (macOS 13+):** [download the 2.6 Beta app ZIP](https://drive.google.com/file/d/117KkMi871MdAVRr5THKCjtZ8TqVAi6h3/view?usp=drivesdk). Extract the application and use its separate preview profile. It is ad-hoc signed, **not notarized**, and macOS may block it.
+**Apple silicon (macOS 13+), previous 2.6.0b1 only:** [download the 2.6 Beta app ZIP](https://drive.google.com/file/d/117KkMi871MdAVRr5THKCjtZ8TqVAi6h3/view?usp=drivesdk). Extract the application and use its separate preview profile. It is ad-hoc signed, **not notarized**, and macOS may block it. No new 2.6.1 native app is included; use the wheel for this update.
+
+## What changed in 2.6.1
+
+- Ordinary chat retains up to 24 completed prior turns within the existing 12,000 UTF-8-byte budget.
+- Verified additive capsule inclusion preserves compatible history; revocation, edits and permission changes still invalidate old context.
+- Browser qualification fixes preserve CSP, and Folio Connect pages disclose view-count requests.
+
+Linux qualification: **1,148 tests passed, zero failures**, 3 macOS-only skips. See [changelog](source/CHANGELOG.md) and [test results](source/TEST_RESULTS.md).
 
 ## Your first comparison: is the model following the evidence?
 
@@ -82,35 +90,42 @@ Repeats help distinguish a framing-associated change from ordinary response vari
 - The preview UI binds to loopback; local chat and Observe send requests to your selected inference endpoint. If you select a remote server, the inputs are sent there and its own data practices apply.
 - Observe comparisons are separate from ordinary chat and memory. Saving explicitly creates a local summary with chat inclusion off and attaches the full receipt.
 - Rig trust, Channel sharing, receiving, MCP grants, optional away-from-home relay connections and Folio publication connections have separate controls. Fresh profiles start with receiving paused and no MCP or rig grants.
+- Shared-note indexing and retrieval require the configured Ollama embedding server even when completion uses LM Studio or vLLM.
+- Published Folio Connect pages make a disclosed view-count request containing publication and edition IDs. Identity, messenger and relay private keys remain unencrypted on disk and depend on OS permissions; use disk encryption and protected backups.
 - Local-first does not mean an air-gapped system or an OS sandbox. Optional network features and external clients have their own security boundaries. Keep profiles, identity keys and credentials private.
 - Receipts can include the proposition, evidence, frames, model ID, server address and raw responses (including reasoning prefixes if returned by the server). Review/redact them before sharing. Memory exports are readable files, not encrypted handoffs.
 
-See `SECURITY.md`, `MCP.md`, `OBSERVE_26.md` and the code in the engineering source archive for details. This is an overview, not an exhaustive outbound-network audit or a security certification.
+See [SECURITY.md](source/SECURITY.md), [MCP.md](source/MCP.md), [OBSERVE_26.md](source/OBSERVE_26.md) and the browsable source for details. This is an overview, not an exhaustive outbound-network audit or a security certification.
 
 ## Source, tests and release status
 
-2.6.0b1 is an engineering/public beta. The full cross-platform qualification and native installer work are not complete. The engineering archive includes source, tests, build instructions, limitations and the reported qualification results; it does not establish universal backend compatibility or GPU cancellation.
+2.6.1 is an engineering/public beta. The current source, tests, build instructions and documented limitations are available as normal browsable files in [source/](source/).
 
-- [Braid-2.6.0b1-engineering-source.zip](https://drive.google.com/file/d/1x1HiE8AJlFHpAcNm0Mt--Ve3gCrL3Tju/view?usp=drivesdk) — extract and inspect `README.md`, `BUILD.md`, `OBSERVE_26.md`, `TEST_RESULTS.md` and `PLATFORMS.md`.
-- [Braid 2.2](https://intersignal.org/#download) — established release. Native Windows and Linux 2.6 installers are pending.
-- This GitHub repository also preserves earlier version archives; use the explicit versioned links above for 2.6.
+- [2.6.1 engineering source ZIP](releases/2.6.1/Braid-2.6.1-engineering-source.zip?raw=true)
+- [2.6.1 Python wheel](releases/2.6.1/braid_client-2.6.1-py3-none-any.whl?raw=true)
+- [Qualification report](source/TEST_RESULTS.md) · [Build guide](source/BUILD.md) · [Changelog](source/CHANGELOG.md)
+- [Braid 2.2](https://intersignal.org/#download) — established release. Native 2.6.1 installers are pending.
+- Previous [2.6.0b1 source ZIP](https://drive.google.com/file/d/1x1HiE8AJlFHpAcNm0Mt--Ve3gCrL3Tju/view?usp=drivesdk) remains available.
 
-From the extracted 2.6 source folder in a fresh virtual environment:
+To install from a clone, enter the source directory in a fresh virtual environment:
 
 ```bash
-python -m pip install . pytest
-python -m pytest -q tests/test_observe.py tests/test_observe_transport.py
+cd source
+python -m pip install .
+python -m braid_client.preview20 --profile .braid-2.6-preview --port 0 --open
 ```
 
-For full qualification, see `BUILD.md` and `packaging/qualify26.py`; browser and loopback tests have additional requirements.
+For full qualification, run `python -m pip install ".[dev]"` and follow [BUILD.md](source/BUILD.md). Model weights and inference servers are not included.
 
 ## Verify your download (SHA-256)
 
 | Artifact | SHA-256 |
 |---|---|
-| Python wheel | `f40c8304cbf1c9a293dca6ef9e40b3b8ae10e4794310ae876028cbaaffa058ec` |
-| Apple silicon ZIP | `03a62bd97009bc2dbd11f979f48ad76051fa0f43ec9cffbf5b76f94d8a42c134` |
-| Engineering source ZIP | `4306df49ffd7da43fd6a1439b6ebbcd795dcc58bf1105c08333d1ff09d4652a9` |
+| 2.6.1 Python wheel | `2f1cd4c49ae1604c67b47bda382a65684785a97d9de0a364d8b523f7739057a1` |
+| 2.6.1 engineering source ZIP | `874f8c59968cd2b84b1cbb577e1b1eacf18115b69e7917e384a03b219181a278` |
+| Previous 2.6.0b1 Apple silicon ZIP | `03a62bd97009bc2dbd11f979f48ad76051fa0f43ec9cffbf5b76f94d8a42c134` |
+
+[Download SHA256SUMS for 2.6.1](releases/2.6.1/SHA256SUMS.txt).
 
 On macOS, use `shasum -a 256 <filename>`; on Linux, `sha256sum <filename>`; on Windows PowerShell, `Get-FileHash <filename> -Algorithm SHA256`. Compare the output to the matching value above.
 

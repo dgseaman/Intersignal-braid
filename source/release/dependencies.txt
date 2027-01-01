@@ -1,0 +1,14 @@
+# Frozen reference set for CPython 3.10-3.13, normal GIL builds.
+# Optional camera/Bluetooth extras are separate from the compact Messenger path.
+numpy==2.2.6; python_version < "3.11"
+numpy==2.3.5; python_version >= "3.11"
+cryptography==46.0.4
+jsonschema==4.26.0
+attrs==26.1.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==0.30.0; python_version < "3.11"
+rpds-py==2026.5.1; python_version >= "3.11"
+cffi==2.0.0
+pycparser==3.0
+typing-extensions==4.16.0

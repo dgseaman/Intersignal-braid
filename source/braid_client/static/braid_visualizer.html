@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Braid __BRAID_VERSION__ — Field Receiver</title>
+<style>
+:root{--bg:#07090c;--panel:#0d1117;--panel2:#0a0d12;--line:#1b2430;--text:#eaf0f6;--muted:#7f8b99;--cyan:#68f7dc;--blue:#72a7ff;--violet:#b28cff;--amber:#ffc46b;--red:#ff7b83;--ok:#80f0aa;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--text)}body{margin:0;min-height:100vh;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:
+radial-gradient(900px 600px at 70% -10%,rgba(104,247,220,.08),transparent 62%),
+radial-gradient(700px 500px at 0% 60%,rgba(114,167,255,.06),transparent 65%),var(--bg);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(circle at center,rgba(255,255,255,.45) 0 1px,transparent 1.2px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 84%)}
+.ambient-scan{position:fixed;left:0;right:0;top:-18vh;height:18vh;pointer-events:none;z-index:0;background:linear-gradient(to bottom,transparent,rgba(104,247,220,.035),transparent);animation:scan 13s linear infinite}.shell{position:relative;z-index:1}
+.shell{max-width:1280px;margin:auto;padding:22px clamp(18px,4vw,48px) 54px}.top{display:flex;align-items:center;justify-content:space-between;padding:8px 0 22px;border-bottom:1px solid var(--line)}
+.brand{font-size:12px;font-weight:850;letter-spacing:.28em}.version{font:11px var(--mono);color:var(--muted);border:1px solid var(--line);padding:7px 10px;border-radius:999px}.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:36px;padding:52px 0 38px}.eyebrow{font:11px var(--mono);letter-spacing:.18em;color:var(--cyan);text-transform:uppercase}.hero h1{font-size:clamp(42px,7vw,86px);letter-spacing:-.055em;line-height:.92;margin:14px 0 20px;max-width:900px}.hero p{max-width:700px;font-size:16px;line-height:1.7;color:#aeb8c4;margin:0}.hero aside{align-self:end;border-left:1px solid var(--line);padding-left:24px;color:var(--muted);font-size:13px;line-height:1.7}.hero aside strong{color:var(--text);font-weight:650}
+.transport-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}.chip{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:8px 10px;border-radius:999px;color:var(--muted);background:rgba(10,13,18,.66)}.chip.live{color:var(--cyan);border-color:rgba(104,247,220,.3);box-shadow:inset 0 0 20px rgba(104,247,220,.04)}
+.grid{display:grid;grid-template-columns:1.08fr 1fr .86fr;gap:14px}.panel{position:relative;background:linear-gradient(180deg,rgba(14,18,24,.96),rgba(9,12,17,.96));border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0;overflow:hidden}.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.panel-title h2{margin:0;font-size:13px;letter-spacing:.1em;text-transform:uppercase}.panel-title span{font:10px var(--mono);color:var(--muted)}
+.receiver-chain{display:grid;gap:9px}.stage{display:grid;grid-template-columns:28px 1fr auto;gap:11px;align-items:center;padding:12px;border:1px solid #151d27;border-radius:12px;background:#0a0e13}.stage .n{font:10px var(--mono);color:#536171}.stage b{font-size:12px;font-weight:620}.stage small{font:10px var(--mono);color:#596778}.stage.on{border-color:rgba(104,247,220,.25);background:linear-gradient(90deg,rgba(104,247,220,.05),transparent)}.stage.on .n,.stage.on small{color:var(--cyan)}.stage.bad{border-color:rgba(255,123,131,.28)}.stage.bad small{color:var(--red)}
+.core{display:grid;place-items:center;min-height:400px}.orbital{width:min(330px,80vw);aspect-ratio:1;position:relative;display:grid;place-items:center}.orbital:before,.orbital:after{content:"";position:absolute;border:1px solid rgba(104,247,220,.16);border-radius:50%;inset:8%;animation:spin 18s linear infinite}.orbital:after{inset:22%;border-color:rgba(178,140,255,.16);animation-direction:reverse;animation-duration:12s}.orbit-dot{position:absolute;inset:3%;border-radius:50%;animation:spin 7s linear infinite}.orbit-dot:before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan);left:50%;top:0}.number{font-size:clamp(74px,10vw,130px);font-weight:820;letter-spacing:-.08em;line-height:.8}.number-label{font:10px var(--mono);text-transform:uppercase;letter-spacing:.18em;color:var(--muted);margin-top:14px;text-align:center}.spectrum{width:100%;height:86px;margin-top:4px}.vector-meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}.vector-meta .chip{padding:6px 8px}
+.sense-list{display:grid;gap:9px}.sense-empty{padding:34px 8px;text-align:center;color:#667383;font-size:12px;line-height:1.6}.sense-item{padding:12px;border:1px solid #18212c;border-radius:12px}.sense-line{display:flex;justify-content:space-between;gap:12px}.sense-item b{font-size:12px}.sense-item em{font:10px var(--mono);font-style:normal;color:var(--cyan)}.meter{height:4px;background:#111822;border-radius:99px;overflow:hidden;margin-top:10px}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0}.note{font:10px var(--mono);color:#5e6b79;line-height:1.55;margin-top:12px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.btn{appearance:none;border:1px solid #223041;background:#0d131a;color:#dfe9f2;border-radius:11px;padding:11px 12px;font:700 11px var(--mono);cursor:pointer;transition:.16s ease}.btn:hover{border-color:#3b536e;transform:translateY(-1px)}.btn.primary{background:var(--cyan);color:#03100d;border-color:var(--cyan)}.btn.warn{color:var(--amber)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.lower{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:14px}.transport-card{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}.titem{padding:13px;border:1px solid #17212c;border-radius:12px}.titem b{display:block;font-size:11px;margin-bottom:6px}.titem span{font:10px var(--mono);color:#647383}.qr-wrap{display:grid;grid-template-columns:310px 1fr;gap:18px;align-items:center}.qr-stage{height:310px;display:grid;place-items:center;background:#fff;border-radius:14px;overflow:hidden}.qr-stage canvas{max-width:292px;max-height:292px}.qr-copy{font-size:12px;color:#8795a4;line-height:1.65}.qr-copy strong{color:var(--text)}.camera-box{display:none;margin-top:14px;grid-template-columns:1fr 1fr;gap:10px}.camera-box.on{display:grid}.camera-box video,.camera-box canvas{width:100%;max-height:220px;object-fit:cover;background:#05070a;border-radius:10px}.receipt{font:10px/1.65 var(--mono);white-space:pre-wrap;word-break:break-word;max-height:280px;overflow:auto;color:#93a4b5;background:#070a0f;border:1px solid #141d27;border-radius:11px;padding:12px}
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#40505f;margin-right:7px}.status-dot.ok{background:var(--cyan);box-shadow:0 0 12px rgba(104,247,220,.5)}.top-state{display:flex;align-items:center;gap:8px}.readiness{font:10px var(--mono);letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);padding:7px 10px;border-radius:999px}.readiness.ok{color:var(--cyan);border-color:rgba(104,247,220,.28)}
+.env-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:14px}.env-facts{display:grid;gap:9px}.env-row{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #151d27;font:11px/1.5 var(--mono)}.env-row:last-child{border-bottom:0}.env-row span{color:#627080}.env-row b{font-weight:600;color:#cbd6e2;overflow-wrap:anywhere}.command-list{display:grid;gap:8px}.command{display:grid;grid-template-columns:130px 1fr auto;gap:10px;align-items:center;padding:10px 11px;border:1px solid #17212c;border-radius:11px;background:#080c11}.command label{font:10px var(--mono);color:#748393}.command code{font:10px/1.5 var(--mono);color:#b8c6d5;white-space:pre-wrap;overflow-wrap:anywhere}.copy{border:1px solid #263445;background:#0c1219;color:var(--cyan);border-radius:8px;padding:7px 9px;font:700 9px var(--mono);cursor:pointer}.semantic-rule{margin-top:12px;padding:12px;border:1px solid rgba(104,247,220,.18);border-radius:11px;font:10px/1.65 var(--mono);color:#758592}.semantic-rule strong{color:var(--cyan)}
+.context-console{margin-bottom:14px;padding:24px}.context-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:20px}.context-head h2{margin:0 0 7px;font-size:18px;letter-spacing:-.02em}.context-head p{margin:0;color:#82909f;font-size:12px;line-height:1.65;max-width:720px}.context-mode{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(104,247,220,.25);border-radius:999px;padding:8px 10px;white-space:nowrap}.context-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(250px,.72fr);gap:14px}.context-column{display:flex;flex-direction:column;min-width:0;padding:16px;border:1px solid #17212c;border-radius:14px;background:rgba(7,10,15,.62)}.context-label{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:9px;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8190a0}.context-label strong{color:#cbd6e2;font-weight:700}.context-label span{color:#596878;text-align:right}.context-textarea{width:100%;min-height:220px;resize:vertical;border:1px solid #202c3a;border-radius:12px;background:#070a0f;color:#e7eef5;padding:13px;font:12px/1.65 var(--mono);outline:none;transition:.16s ease}.context-textarea:focus{border-color:rgba(104,247,220,.48);box-shadow:0 0 0 3px rgba(104,247,220,.05)}.context-textarea.invalid{border-color:rgba(255,123,131,.55)}.context-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}.file-button{position:relative;display:inline-flex;align-items:center;gap:7px;border:1px solid #263445;border-radius:9px;padding:8px 10px;font:700 9px var(--mono);color:#a8b8c8;cursor:pointer;background:#0c1219}.file-button input{position:absolute;inset:0;opacity:0;cursor:pointer}.byte-count{font:10px var(--mono);color:#637282}.byte-count.bad{color:var(--red)}.context-primary{width:100%;padding:14px 15px;font-size:12px;letter-spacing:.04em}.context-primary.send{background:linear-gradient(90deg,var(--cyan),#8fffc4);box-shadow:0 8px 30px rgba(104,247,220,.10)}.context-meta{min-height:42px;margin:10px 0 0;font:10px/1.6 var(--mono);color:#627181}.context-meta.ready{color:#8db8b0}.peer-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin:10px 0}.peer-select{width:100%;min-width:0;border:1px solid #223041;border-radius:10px;background:#0b1118;color:#d9e4ee;padding:10px 11px;font:11px var(--mono);outline:none}.peer-select:focus{border-color:rgba(104,247,220,.44)}.relay-card{position:relative;overflow:hidden}.relay-card:before{content:"";position:absolute;right:-60px;top:-70px;width:180px;height:180px;border:1px solid rgba(104,247,220,.11);border-radius:50%;box-shadow:0 0 70px rgba(104,247,220,.04)}.relay-name{font-size:14px;font-weight:720;margin:2px 0 3px}.relay-location{font:10px var(--mono);color:var(--cyan);margin-bottom:15px}.relay-facts{display:grid;gap:0;margin-bottom:14px}.relay-fact{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #151d27;padding:9px 0;font:10px/1.4 var(--mono)}.relay-fact span{color:#5d6b79}.relay-fact b{font-weight:600;color:#b9c7d5;text-align:right;overflow-wrap:anywhere}.relay-status{padding:11px;border:1px solid #1d2936;border-radius:10px;background:#080c11;font:10px/1.6 var(--mono);color:#6f7f8f}.relay-status.ready{color:var(--cyan);border-color:rgba(104,247,220,.25)}.relay-status.warn{color:var(--amber);border-color:rgba(255,196,107,.24)}.context-proof{margin-top:14px;border:1px solid #17212c;border-radius:12px;padding:12px;background:#070a0f}.context-proof-title{font-size:12px;font-weight:700;margin-bottom:9px}.context-proof-title.ok{color:var(--ok)}.context-proof-title.bad{color:var(--red)}.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.proof-item{display:flex;justify-content:space-between;gap:8px;padding:7px 8px;border:1px solid #141d27;border-radius:8px;font:9px/1.35 var(--mono)}.proof-item span{color:#596878}.proof-item b{font-weight:700;color:#93a4b5}.proof-item b.ok{color:var(--ok)}.proof-item b.bad{color:var(--red)}.proof-detail{margin-top:9px;font:9px/1.55 var(--mono);color:#627181;overflow-wrap:anywhere}.context-json{display:none;margin-top:10px;max-height:180px}.context-json.on{display:block}.context-disclosure{margin-top:8px;border:0;background:transparent;color:#667788;font:9px var(--mono);cursor:pointer;padding:4px 0;text-align:left}.context-disclosure:hover{color:var(--cyan)}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes scan{from{transform:translateY(0)}to{transform:translateY(136vh)}}@media(max-width:1080px){.context-layout{grid-template-columns:1fr 1fr}.relay-card{grid-column:1/-1}}@media(max-width:980px){.grid{grid-template-columns:1fr 1fr}.panel.sensing{grid-column:1/-1}.hero{grid-template-columns:1fr}.hero aside{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.lower{grid-template-columns:1fr}.qr-wrap{grid-template-columns:1fr}.qr-stage{width:310px;max-width:100%;margin:auto}}@media(max-width:640px){.shell{padding:16px}.grid{grid-template-columns:1fr}.panel.sensing{grid-column:auto}.actions{grid-template-columns:1fr 1fr}.transport-card{grid-template-columns:1fr}.hero{padding-top:38px}.hero h1{font-size:52px}.core{min-height:330px}.camera-box{grid-template-columns:1fr}.env-grid{grid-template-columns:1fr}.command{grid-template-columns:1fr}.env-row{grid-template-columns:90px 1fr}.context-console{padding:17px}.context-head{display:block}.context-mode{display:inline-block;margin-top:12px}.context-layout{grid-template-columns:1fr}.relay-card{grid-column:auto}.context-textarea{min-height:190px}.peer-row{grid-template-columns:1fr}.proof-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.ambient-scan{display:none}}
+</style>
+</head>
+<body>
+<div class="ambient-scan" aria-hidden="true"></div>
+<div class="shell">
+<header class="top"><div class="brand">INTERSIGNAL / BRAID</div><div class="top-state"><div class="readiness" id="fieldReadiness"><span class="status-dot"></span>CHECKING FIELD</div><div class="version">v__BRAID_VERSION__ · FIELD RECEIVER</div></div></header>
+<section class="hero">
+<div><div class="eyebrow">Exact-space fast path · explicit semantic bridge</div><h1>One field.<br>Any path.</h1><p>Braid __BRAID_VERSION__ keeps exact coordinate transfer fast when representation identity really matches. When models differ, a signed Semantic Capsule carries explicit canonical meaning and the receiver re-embeds it locally into its own space. No capsule means no invented heterogeneous semantics.</p><div class="transport-strip"><span class="chip live">Exact-space 384D</span><span class="chip live">Semantic Capsule</span><span class="chip live">Optical QR</span><span class="chip live">LAN direct</span><span class="chip">Internet TLS</span></div></div>
+<aside><strong>Two clicks to a committed object.</strong><br>Generate state → Commit locally works immediately; Ollama and LAN are detected below when present. Evidence may travel. Authority remains local.</aside>
+</section>
+<section class="panel context-console" aria-labelledby="contextConsoleTitle">
+<div class="context-head"><div><h2 id="contextConsoleTitle">Distill and send useful context</h2><p>Paste or load bounded UTF-8 text, create a local reviewable distillation, then send the exact reviewed material as a signed Semantic Capsule to one approved receiver. Relay delivery is displayed separately from receiver-owned Phase B finality.</p></div><div class="context-mode">LOCAL SUMMARY · MANAGED REACH</div></div>
+<div class="context-layout">
+<div class="context-column"><div class="context-label"><strong>01 · Source context</strong><span>local input</span></div><textarea class="context-textarea" id="contextSource" spellcheck="true" placeholder="Paste facts, constraints, observations, decisions, thresholds, provenance, or other situational state worth preserving."></textarea><div class="context-toolbar"><label class="file-button">LOAD UTF-8 TEXT<input id="contextFile" type="file" accept=".txt,.md,.json,text/plain,text/markdown,application/json"></label><span class="byte-count" id="contextBytes">0 / 6000 UTF-8 bytes</span></div><button class="btn primary context-primary" id="summarizeBtn">Summarize Context</button><div class="context-meta" id="summarySourceState">Nothing has left this machine. Local Ollama is used when eligible; deterministic extractive fallback remains available.</div></div>
+<div class="context-column"><div class="context-label"><strong>02 · Review what will be shared</strong><span>editable</span></div><textarea class="context-textarea" id="contextSummary" spellcheck="true" placeholder="A local distillation will appear here. Review and edit it before sending."></textarea><div class="context-toolbar"><span class="context-meta" id="summaryMeta">Human review required.</span><span class="byte-count" id="summaryBytes">0 / 6000 UTF-8 bytes</span></div><div class="peer-row"><select class="peer-select" id="peerSelect" aria-label="Approved receiver"><option value="">Loading approved receivers…</option></select><button class="btn" id="refreshPeersBtn">Refresh peers</button></div><button class="btn primary context-primary send" id="sendContextBtn" disabled>Send Context →</button></div>
+<aside class="context-column relay-card"><div class="context-label"><strong>Managed relay</strong><span id="relayMode">CHECKING</span></div><div class="relay-name" id="relayName">Braid Managed Relay</div><div class="relay-location" id="relayLocation">DigitalOcean · NYC1</div><div class="relay-facts"><div class="relay-fact"><span>transport</span><b id="relayTransport">TLSv1.3 · port 8750</b></div><div class="relay-fact"><span>droplet profile</span><b id="relayPlan">2 vCPU · 4 GB · 120 GB</b></div><div class="relay-fact"><span>endpoint</span><b id="relayEndpoint">loading…</b></div><div class="relay-fact"><span>credentials</span><b id="relayCredentials">loading…</b></div></div><div class="relay-status" id="relayStatus">Reading the local non-secret relay profile…</div><div class="context-proof" id="contextProof"><div class="context-proof-title" id="contextProofTitle">No transfer attempted</div><div class="proof-grid"><div class="proof-item"><span>relay</span><b id="proofRelay">—</b></div><div class="proof-item"><span>receiver ACK</span><b id="proofAck">—</b></div><div class="proof-item"><span>validated</span><b id="proofValidated">—</b></div><div class="proof-item"><span>stored</span><b id="proofStored">—</b></div><div class="proof-item"><span>accepted</span><b id="proofAccepted">—</b></div><div class="proof-item"><span>finality</span><b id="proofFinality">—</b></div></div><div class="proof-detail" id="proofDetail">A successful TLS round trip alone will never be shown as acceptance.</div><button class="context-disclosure" id="contextDisclosure" type="button">SHOW TECHNICAL RECEIPT</button><pre class="receipt context-json" id="contextReceiptJson"></pre></div></aside>
+</div>
+</section>
+<section class="grid">
+<article class="panel"><div class="panel-title"><h2>Automated receiver</h2><span id="receiverMode">READY</span></div><div class="receiver-chain" id="receiverChain">
+<div class="stage on" data-stage="quarantine"><span class="n">01</span><b>Quarantine bytes</b><small>READY</small></div>
+<div class="stage" data-stage="parse_384d"><span class="n">02</span><b>Resolve signed source state</b><small>WAIT</small></div>
+<div class="stage" data-stage="phase_a"><span class="n">03</span><b>Verify trust + anomaly gates</b><small>WAIT</small></div>
+<div class="stage" data-stage="semantic_capsule_verify"><span class="n">04</span><b>Verify Semantic Capsule</b><small>OPTIONAL</small></div>
+<div class="stage" data-stage="phase_b_commit"><span class="n">05</span><b>Atomic replay-safe commit</b><small>WAIT</small></div>
+<div class="stage" data-stage="emit_384d"><span class="n">06</span><b>Emit route-space evidence</b><small>WAIT</small></div>
+<div class="stage" data-stage="semantic_transfer"><span class="n">07</span><b>Materialize receiver-local semantics</b><small>POLICY</small></div>
+<div class="stage" data-stage="local_handoff"><span class="n">08</span><b>Optional local handoff</b><small>POLICY</small></div>
+</div><div class="actions"><button class="btn primary" id="generateBtn">Generate state</button><button class="btn" id="receiveBtn" disabled>Commit locally</button><button class="btn" id="reelBtn" disabled>Beam QR reel</button><button class="btn" id="cameraBtn">Receive by camera</button></div></article>
+<article class="panel core"><div><div class="orbital"><div class="orbit-dot"></div><div><div class="number" id="dimNumber">384</div><div class="number-label" id="dimLabel">active dimensions</div></div></div><canvas id="spectrum" class="spectrum" width="640" height="86"></canvas><div class="vector-meta"><span class="chip" id="normChip">norm —</span><span class="chip" id="digestChip">digest —</span><span class="chip" id="commitChip">finality —</span></div></div></article>
+<article class="panel sensing"><div class="panel-title"><h2>Local field</h2><span><span class="status-dot"></span>RELATIVE RSSI</span></div><div class="sense-list" id="senseList"><div class="sense-empty">No nearby Braid hints yet.<br>Scanning is optional and local.</div></div><button class="btn" id="senseBtn" style="width:100%;margin-top:14px">Sense nearby nodes</button><div class="note">Distance claim: relative only · discovery hints are untrusted · signal strength varies with walls, bodies, radios, and antenna orientation.</div></article>
+</section>
+<section class="lower">
+<article class="panel"><div class="panel-title"><h2>Transport surface</h2><span>ONE SIGNED OBJECT</span></div><div class="transport-card"><div class="titem"><b>Optical</b><span>BRAD1 QR reel<br>camera reassembly</span></div><div class="titem"><b>LAN</b><span>private TCP<br>optional discovery</span></div><div class="titem"><b>Internet</b><span>explicit host:port<br>TLS 1.3 default</span></div></div><div class="camera-box" id="cameraBox"><video id="cameraVideo" muted playsinline></video><canvas id="cameraCanvas"></canvas></div></article>
+<article class="panel"><div class="panel-title"><h2>Receiver evidence</h2><span id="evidenceState">NO FRAME</span></div><div class="receipt" id="receipt">Generate or receive a frame. Finality, evidence, and receiver timing will appear here.</div></article>
+</section>
+<section class="lower" style="grid-template-columns:1fr">
+<article class="panel"><div class="panel-title"><h2>Optical reel</h2><span id="qrMeta">IDLE</span></div><div class="qr-wrap"><div class="qr-stage" id="qrStage"><div style="color:#111;font:11px var(--mono);text-align:center">QR output<br>appears here</div></div><div class="qr-copy"><strong>Human-visible transport stays first-class.</strong><br>The optical path is the Braid path a human can literally watch cross an air gap. The receiver does not care that it arrived as light: once the final symbol lands, the same quarantine, validation, capsule verification, finality, and local materialization policy takes over.</div></div></article>
+</section>
+<section class="lower" style="grid-template-columns:1fr;margin-top:14px">
+<article class="panel"><div class="panel-title"><h2>Local node autodetect</h2><span id="envState">PROBING LOOPBACK</span></div><div class="env-grid"><div><div class="env-facts" id="envFacts"><div class="env-row"><span>machine</span><b>detecting…</b></div><div class="env-row"><span>LAN</span><b>detecting…</b></div><div class="env-row"><span>Ollama</span><b>detecting…</b></div></div><div class="semantic-rule"><strong>Semantic routing rule</strong><br>Matching embedding digest → authenticated 384D fast path. Different digest → signed Semantic Capsule required → receiver-local re-embedding. No capsule, no guess.</div></div><div><div class="command-list" id="commandList"><div class="sense-empty">Generating commands from this machine’s actual environment…</div></div></div></div></article>
+</section>
+</div>
+<script src="/static/camera_receiver.js"></script>
+<script>
+const QRCodeStandard = (function() {
+      const GF256_EXP = new Array(512).fill(0);
+      const GF256_LOG = new Array(256).fill(0);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        GF256_EXP[i] = x;
+        GF256_EXP[i + 255] = x;
+        GF256_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return GF256_EXP[GF256_LOG[a] + GF256_LOG[b]];
+      }
+      function rsPolyMul(p1, p2) {
+        let r = new Array(p1.length + p2.length - 1).fill(0);
+        for (let j = 0; j < p2.length; j++) {
+          for (let i = 0; i < p1.length; i++) {
+            r[i + j] ^= gfMul(p1[i], p2[j]);
+          }
+        }
+        return r;
+      }
+      function rsEncode(data, nsym) {
+        let g = [1];
+        for (let i = 0; i < nsym; i++) {
+          g = rsPolyMul(g, [1, GF256_EXP[i]]);
+        }
+        let res = data.concat(new Array(nsym).fill(0));
+        for (let i = 0; i < data.length; i++) {
+          let coef = res[i];
+          if (coef !== 0) {
+            for (let j = 0; j < g.length; j++) {
+              res[i + j] ^= gfMul(g[j], coef);
+            }
+          }
+        }
+        return res.slice(data.length);
+      }
+      function getFormatInfo(ecBits, mask) {
+        let val = (ecBits << 3) | mask;
+        let gen = 0x537;
+        let rem = val << 10;
+        for (let i = 14; i >= 10; i--) {
+          if ((rem >> i) & 1) rem ^= (gen << (i - 10));
+        }
+        return ((val << 10) | rem) ^ 0x5412;
+      }
+      function getVersionInfo(ver) {
+        if (ver < 7) return 0;
+        let val = ver;
+        let gen = 0x1f25;
+        let rem = val << 12;
+        for (let i = 17; i >= 12; i--) {
+          if ((rem >> i) & 1) rem ^= (gen << (i - 12));
+        }
+        return (val << 12) | rem;
+      }
+
+      const RS_SPECS = {
+        1: [[[1, 16, 10]], []],
+        2: [[[1, 28, 16]], [6, 18]],
+        3: [[[1, 44, 26]], [6, 22]],
+        4: [[[2, 32, 18]], [6, 26]],
+        5: [[[2, 43, 24]], [6, 30]],
+        6: [[[4, 27, 16]], [6, 34]],
+        7: [[[4, 31, 18]], [6, 22, 38]],
+        8: [[[2, 38, 22], [2, 39, 22]], [6, 24, 42]],
+        9: [[[3, 36, 22], [2, 37, 22]], [6, 26, 46]],
+        10: [[[4, 43, 26], [1, 44, 26]], [6, 28, 50]],
+        11: [[[1, 50, 30], [4, 51, 30]], [6, 30, 54]],
+        12: [[[6, 36, 22], [2, 37, 22]], [6, 32, 58]]
+      };
+
+      function createQR(text) {
+        const encoder = new TextEncoder();
+        const dataBytes = Array.from(encoder.encode(text));
+        const dataLen = dataBytes.length;
+
+        let ver = null;
+        for (const v of Object.keys(RS_SPECS).map(Number).sort((a, b) => a - b)) {
+          const spec = RS_SPECS[v][0];
+          const totalDataCodewords = spec.reduce((acc, b) => acc + b[0] * b[1], 0);
+          const countBits = v < 10 ? 8 : 16;
+          const requiredBits = 4 + countBits + dataLen * 8 + 4;
+          if (totalDataCodewords * 8 >= requiredBits) {
+            ver = v;
+            break;
+          }
+        }
+        if (ver === null) {
+          throw new Error(`ERR_QR_CAPACITY: ${dataLen} UTF-8 bytes exceed supported QR versions 1-12 at level M`);
+        }
+
+        const [blocksSpec, alignPos] = RS_SPECS[ver];
+        const totData = blocksSpec.reduce((acc, b) => acc + b[0] * b[1], 0);
+        const size = 17 + ver * 4;
+
+        let matrix = Array.from({ length: size }, () => new Array(size).fill(-1));
+
+        function placeFinder(r, c) {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              let nr = r + dr, nc = c + dc;
+              if (nr >= 0 && nr < size && nc >= 0 && nc < size) {
+                if (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) {
+                  if (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)) {
+                    matrix[nr][nc] = 1;
+                  } else {
+                    matrix[nr][nc] = 0;
+                  }
+                } else {
+                  matrix[nr][nc] = 0;
+                }
+              }
+            }
+          }
+        }
+
+        placeFinder(0, 0);
+        placeFinder(size - 7, 0);
+        placeFinder(0, size - 7);
+
+        for (let i = 8; i < size - 8; i++) {
+          if (matrix[6][i] === -1) matrix[6][i] = (i % 2 === 0) ? 1 : 0;
+          if (matrix[i][6] === -1) matrix[i][6] = (i % 2 === 0) ? 1 : 0;
+        }
+
+        for (let r of alignPos) {
+          for (let c of alignPos) {
+            if ((r === 6 && c === 6) || (r === 6 && c === size - 7) || (r === size - 7 && c === 6)) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                if (matrix[r + dr][c + dc] === -1) {
+                  let val = (Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0)) ? 1 : 0;
+                  matrix[r + dr][c + dc] = val;
+                }
+              }
+            }
+          }
+        }
+
+        matrix[size - 8][8] = 1;
+        for (let i = 0; i < 9; i++) {
+          if (matrix[8][i] === -1) matrix[8][i] = 0;
+          if (matrix[i][8] === -1) matrix[i][8] = 0;
+        }
+        for (let i = size - 8; i < size; i++) {
+          if (matrix[8][i] === -1) matrix[8][i] = 0;
+          if (matrix[i][8] === -1) matrix[i][8] = 0;
+        }
+
+        if (ver >= 7) {
+          for (let r = 0; r < 6; r++) {
+            for (let c = size - 11; c < size - 8; c++) {
+              matrix[r][c] = 0;
+              matrix[c][r] = 0;
+            }
+          }
+        }
+
+        let bits = [0, 1, 0, 0];
+        let countBits = ver < 10 ? 8 : 16;
+        for (let b = countBits - 1; b >= 0; b--) {
+          bits.push((dataLen >> b) & 1);
+        }
+        for (let byte of dataBytes) {
+          for (let b = 7; b >= 0; b--) {
+            bits.push((byte >> b) & 1);
+          }
+        }
+
+        let termLen = Math.min(4, totData * 8 - bits.length);
+        for (let i = 0; i < termLen; i++) bits.push(0);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        let pad = [0xEC, 0x11];
+        let pIdx = 0;
+        while (bits.length < totData * 8) {
+          let pb = pad[pIdx % 2];
+          for (let b = 7; b >= 0; b--) bits.push((pb >> b) & 1);
+          pIdx++;
+        }
+
+        let codeBytes = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let v = 0;
+          for (let b = 0; b < 8; b++) v = (v << 1) | bits[i + b];
+          codeBytes.push(v);
+        }
+
+        let dataBlocks = [];
+        let ecBlocks = [];
+        let currIdx = 0;
+        for (let [bCount, bData, bEc] of blocksSpec) {
+          for (let bk = 0; bk < bCount; bk++) {
+            let sub = codeBytes.slice(currIdx, currIdx + bData);
+            currIdx += bData;
+            dataBlocks.push(sub);
+            ecBlocks.push(rsEncode(sub, bEc));
+          }
+        }
+
+        let finalBytes = [];
+        let maxDLen = Math.max(...dataBlocks.map(b => b.length));
+        for (let i = 0; i < maxDLen; i++) {
+          for (let bk = 0; bk < dataBlocks.length; bk++) {
+            if (i < dataBlocks[bk].length) finalBytes.push(dataBlocks[bk][i]);
+          }
+        }
+
+        let maxELen = Math.max(...ecBlocks.map(b => b.length));
+        for (let i = 0; i < maxELen; i++) {
+          for (let bk = 0; bk < ecBlocks.length; bk++) {
+            if (i < ecBlocks[bk].length) finalBytes.push(ecBlocks[bk][i]);
+          }
+        }
+
+        let allBits = [];
+        for (let b of finalBytes) {
+          for (let bit = 7; bit >= 0; bit--) allBits.push((b >> bit) & 1);
+        }
+
+        let bitIdx = 0;
+        let x = size - 1;
+        let up = true;
+        while (x > 0) {
+          if (x === 6) x--;
+          let yRange = [];
+          if (up) {
+            for (let y = size - 1; y >= 0; y--) yRange.push(y);
+          } else {
+            for (let y = 0; y < size; y++) yRange.push(y);
+          }
+          for (let y of yRange) {
+            for (let col of [x, x - 1]) {
+              if (matrix[y][col] === -1) {
+                let val = bitIdx < allBits.length ? allBits[bitIdx] : 0;
+                bitIdx++;
+                let mask = ((y + col) % 2 === 0) ? 1 : 0;
+                matrix[y][col] = val ^ mask;
+              }
+            }
+          }
+          up = !up;
+          x -= 2;
+        }
+
+        let fmt = getFormatInfo(0, 0);
+        let tl = [(8,0), (8,1), (8,2), (8,3), (8,4), (8,5), (8,7), (8,8), (7,8), (5,8), (4,8), (3,8), (2,8), (1,8), (0,8)];
+        let tlCoords = [[8,0], [8,1], [8,2], [8,3], [8,4], [8,5], [8,7], [8,8], [7,8], [5,8], [4,8], [3,8], [2,8], [1,8], [0,8]];
+        for (let i = 0; i < tlCoords.length; i++) {
+          matrix[tlCoords[i][0]][tlCoords[i][1]] = (fmt >> (14 - i)) & 1;
+        }
+        for (let i = 0; i < 7; i++) {
+          matrix[size - 1 - i][8] = (fmt >> (14 - i)) & 1;
+        }
+        for (let i = 0; i < 8; i++) {
+          matrix[8][size - 8 + i] = (fmt >> i) & 1;
+        }
+
+        if (ver >= 7) {
+          let vInfo = getVersionInfo(ver);
+          for (let i = 0; i < 18; i++) {
+            let bit = (vInfo >> i) & 1;
+            let r = size - 11 + (i % 3);
+            let c = Math.floor(i / 3);
+            matrix[r][c] = bit;
+            matrix[c][r] = bit;
+          }
+        }
+
+        const canvas = document.createElement('canvas');
+        const displaySize = 292; // (V12 65 modules + 8 quiet modules) × 4 px
+        const moduleScale = 4;
+        const margin = (displaySize - size * moduleScale) / 2;
+        if (!Number.isInteger(margin) || margin < 4 * moduleScale) {
+          throw new Error('ERR_QR_RENDER_GEOMETRY');
+        }
+        canvas.width = displaySize;
+        canvas.height = displaySize;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, displaySize, displaySize);
+        ctx.fillStyle = '#000000';
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (matrix[r][c] === 1) {
+              ctx.fillRect(margin + c * moduleScale, margin + r * moduleScale, moduleScale, moduleScale);
+            }
+          }
+        }
+        canvas.dataset.qrVersion = String(ver);
+        canvas.dataset.quietZoneModules = String(margin / moduleScale);
+        canvas.dataset.moduleScale = String(moduleScale);
+        return canvas;
+      }
+
+      return { createQR: createQR };
+    })();
+    window.__BraidQR = QRCodeStandard;
+const state={frame:null,frameAccepted:false,reelTimer:null,reelIndex:0,camera:null,lastReceiptId:null,contextConfig:null,contextSummaryReady:false,contextReceipt:null,contextMaxBytes:6000,contextPeerName:''};
+const $=id=>document.getElementById(id);
+function compactDigest(d){return d?d.slice(0,8)+'…'+d.slice(-6):'—'}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function utf8Bytes(value){return new TextEncoder().encode(String(value??'')).length}
+function setCounter(id,textareaId){const bytes=utf8Bytes($(textareaId).value),bad=bytes>state.contextMaxBytes;const el=$(id);el.textContent=`${bytes} / ${state.contextMaxBytes} UTF-8 bytes`;el.classList.toggle('bad',bad);$(textareaId).classList.toggle('invalid',bad);return bytes}
+function setProofValue(id,value,stateName){const el=$(id);el.textContent=value;el.classList.remove('ok','bad');if(stateName)el.classList.add(stateName)}
+function updateContextControls(){const sourceBytes=setCounter('contextBytes','contextSource'),summaryBytes=setCounter('summaryBytes','contextSummary');const relayReady=Boolean(state.contextConfig&&state.contextConfig.relay&&state.contextConfig.relay.ready);const ready=state.contextSummaryReady&&summaryBytes>0&&summaryBytes<=state.contextMaxBytes&&sourceBytes<=state.contextMaxBytes&&Boolean($('peerSelect').value)&&relayReady;$('sendContextBtn').disabled=!ready}
+function invalidateContextSummary(message){state.contextSummaryReady=false;$('summaryMeta').textContent=message||'Source changed — summarize again before sending.';$('summaryMeta').classList.remove('ready');updateContextControls()}
+function relayFact(value,fallback='—'){return value===null||value===undefined||value===''?fallback:String(value)}
+function renderRelayConfig(payload){state.contextConfig=payload||{};const relay=(payload&&payload.relay)||{},infra=relay.infrastructure_profile||{};state.contextMaxBytes=Number((payload.summary||{}).max_utf8_bytes)||6000;$('relayName').textContent=relay.name||'Braid Managed Relay';$('relayLocation').textContent=[relay.provider||'DigitalOcean',relay.region||'NYC1'].join(' · ');$('relayTransport').textContent=`${relay.tls_version||'TLSv1.3'} · port ${relay.port||8750}`;$('relayPlan').textContent=[infra.vcpu_count?`${infra.vcpu_count} vCPU`:null,infra.memory_gb?`${infra.memory_gb} GB`:null,infra.disk_gb?`${infra.disk_gb} GB`:null].filter(Boolean).join(' · ')||'provisioning profile';$('relayEndpoint').textContent=relay.host?`${relay.host}:${relay.port}${relay.server_name?` · SNI ${relay.server_name}`:''}`:'host / SNI / pin required';const credentialFacts=[relay.identity_present?'identity':'no identity',relay.ca_present?'CA':'no CA',relay.enrollment_token_present?'token file':'no token file',relay.jumpkit_present?'Jump Kit':'no Jump Kit',relay.route_present?'route':'no route'];$('relayCredentials').textContent=credentialFacts.join(' · ');const statusEl=$('relayStatus');statusEl.classList.remove('ready','warn');if(relay.ready){$('relayMode').textContent='READY';statusEl.classList.add('ready');statusEl.textContent='Pinned managed path is ready. The relay changes reach, never receiver authority.'}else{$('relayMode').textContent=relay.enabled===false?'DISABLED':'CONFIG REQUIRED';statusEl.classList.add('warn');statusEl.textContent=relay.note||'Complete the local endpoint identity and credential paths before sending.'}updateContextControls()}
+async function loadContextConfig(){try{const response=await fetch('/api/context/config');const payload=await response.json();if(!response.ok)throw new Error(payload.message||payload.error||'relay profile unavailable');renderRelayConfig(payload)}catch(error){state.contextConfig={relay:{ready:false}};$('relayMode').textContent='UNAVAILABLE';$('relayStatus').classList.add('warn');$('relayStatus').textContent='Managed relay profile unavailable: '+error.message;updateContextControls()}}
+function renderPeerOptions(payload){const select=$('peerSelect'),peers=Array.isArray(payload&&payload.peers)?payload.peers:[];select.innerHTML='';if(!peers.length){const option=document.createElement('option');option.value='';option.textContent=payload&&payload.status==='disabled'?'Managed relay disabled':'No approved receivers available';select.appendChild(option);select.disabled=true}else{const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose approved receiver…';select.appendChild(placeholder);peers.forEach(peer=>{const option=document.createElement('option');option.value=peer.device_id;option.dataset.name=peer.name||peer.device_id;const presence=peer.online===true?'online':peer.online===false?'offline':peer.status||'presence unknown';option.textContent=`${peer.name||peer.device_id} · ${presence}`;select.appendChild(option)});select.disabled=false}updateContextControls()}
+async function loadContextPeers(probe=true){const button=$('refreshPeersBtn');button.disabled=true;button.textContent='Checking…';try{const response=await fetch('/api/context/peers?probe='+(probe?'1':'0'));const payload=await response.json();if(!response.ok)throw new Error(payload.message||payload.error||'peer lookup failed');renderPeerOptions(payload)}catch(error){renderPeerOptions({peers:[],status:'error'});$('proofDetail').textContent='Approved receiver lookup failed: '+error.message}finally{button.disabled=false;button.textContent='Refresh peers'}}
+async function summarizeContext(){const button=$('summarizeBtn'),source=$('contextSource').value,bytes=utf8Bytes(source);if(!source.trim()){invalidateContextSummary('Add source context first.');return}if(bytes>state.contextMaxBytes){invalidateContextSummary(`Source exceeds the ${state.contextMaxBytes}-byte Semantic Capsule limit.`);return}button.disabled=true;button.textContent='Distilling locally…';$('summarySourceState').textContent='Running local context distillation. Nothing is being sent.';try{const response=await fetch('/api/context/summary',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:source})});const payload=await response.json();if(!response.ok)throw new Error(payload.message||payload.error||'summary failed');$('contextSummary').value=payload.summary||'';state.contextSummaryReady=Boolean(payload.summary);$('summaryMeta').classList.toggle('ready',state.contextSummaryReady);$('summaryMeta').textContent=`${payload.method==='local_ollama_completion'?'Local model':'Extractive fallback'} · ${payload.summary_utf8_bytes} bytes · review before send`;$('summarySourceState').textContent=payload.warning?'Local model unavailable; deterministic source-preserving fallback used.':'Local distillation complete. No network transfer occurred.';updateContextControls()}catch(error){invalidateContextSummary('Distillation failed: '+error.message);$('summarySourceState').textContent='Nothing was sent.'}finally{button.disabled=false;button.textContent='Summarize Context'}}
+function renderContextReceipt(payload){state.contextReceipt=payload;const transport=payload&&payload.transport||{},receiver=payload&&payload.receiver||{},details=payload&&payload.details||{},sender=payload&&payload.sender||details.sender||{},committed=payload&&payload.phase_b_committed===true;const selected=$('peerSelect').selectedOptions[0];const peerName=(selected&&selected.dataset.name)||payload.peer||'receiver';const title=$('contextProofTitle');title.classList.remove('ok','bad');if(committed){title.classList.add('ok');title.textContent=`Context accepted by ${peerName}`}else{title.classList.add('bad');title.textContent=payload&&payload.status==='error'?`Transfer not committed — ${payload.error||'error'}`:'Receiver did not commit context'}const relayRoundTrip=transport.relay_round_trip_complete===true,ack=transport.delivered_to_receiver===true;setProofValue('proofRelay',relayRoundTrip?'reached':payload&&payload.error?'not proven':'—',relayRoundTrip?'ok':payload&&payload.error?'bad':'');setProofValue('proofAck',ack?'returned':payload&&payload.error?'none':'—',ack?'ok':payload&&payload.error?'bad':'');setProofValue('proofValidated',receiver.validated===true?'true':receiver.validated===false?'false':'—',receiver.validated===true?'ok':receiver.validated===false?'bad':'');setProofValue('proofStored',receiver.stored===true?'true':receiver.stored===false?'false':'—',receiver.stored===true?'ok':receiver.stored===false?'bad':'');setProofValue('proofAccepted',receiver.accepted===true?'true':receiver.accepted===false?'false':'—',receiver.accepted===true?'ok':receiver.accepted===false?'bad':'');const finality=payload&&payload.finality||receiver.finality||'not proven';setProofValue('proofFinality',finality,committed?'ok':finality==='rejected'?'bad':'');const elapsed=Number(transport.elapsed_ms);const digest=sender.object_digest||details.object_digest;let detail=committed?`Verified · Phase B committed${Number.isFinite(elapsed)?` · ${elapsed} ms`:''}${digest?` · ${compactDigest(digest)}`:''}`:(payload.message||receiver.reason||'Transport or receiver finality was not proven.');if(details.frame_retained_in_private_outbox)detail+=' Signed capsule retained in the private outbox for an operator retry.';$('proofDetail').textContent=detail;$('contextReceiptJson').textContent=JSON.stringify(payload,null,2)}
+async function sendContext(){const button=$('sendContextBtn'),reviewed=$('contextSummary').value,peer=$('peerSelect').value;if(button.disabled||!peer)return;button.disabled=true;button.textContent='Signing and sending…';$('contextProofTitle').classList.remove('ok','bad');$('contextProofTitle').textContent='Preparing signed Semantic Capsule…';$('proofDetail').textContent='Sender preparation is not receiver finality.';try{const response=await fetch('/api/context/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reviewed_text:reviewed,peer})});const payload=await response.json();renderContextReceipt(payload)}catch(error){renderContextReceipt({status:'error',error:'ERR_CONTEXT_UI_FETCH',message:error.message})}finally{button.textContent='Send Context →';updateContextControls()}}
+function drawSpectrum(vector){const c=$('spectrum'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);if(!vector||vector.length<2)return;x.strokeStyle='rgba(104,247,220,.72)';x.lineWidth=1;x.beginPath();const mid=c.height/2,scale=250;vector.forEach((v,i)=>{const px=i/(vector.length-1)*c.width,py=mid-v*scale;if(i===0)x.moveTo(px,py);else x.lineTo(px,py)});x.stroke();x.strokeStyle='rgba(255,255,255,.08)';x.beginPath();x.moveTo(0,mid);x.lineTo(c.width,mid);x.stroke()}
+function setPipeline(report){document.querySelectorAll('.stage').forEach(el=>{el.classList.remove('on','bad');const policy=['local_handoff','semantic_transfer','semantic_capsule_verify'].includes(el.dataset.stage);el.querySelector('small').textContent=policy?'POLICY':'WAIT'});if(!report){const first=document.querySelector('[data-stage="quarantine"]');first.classList.add('on');first.querySelector('small').textContent='READY';$('receiverMode').textContent='READY';$('commitChip').textContent='finality —';return}const pipe=report.pipeline||[];pipe.forEach(name=>{const el=document.querySelector(`[data-stage="${name}"]`);if(el){el.classList.add('on');el.querySelector('small').textContent='DONE'}});if(report.finality==='rejected'){const last=pipe[pipe.length-1],el=document.querySelector(`[data-stage="${last}"]`);if(el){el.classList.add('bad');el.querySelector('small').textContent='STOP'}}if(report.finality==='committed'&&!report.post_commit_complete){const handoff=document.querySelector('[data-stage="local_handoff"]');if(report.handoff&&report.handoff.configured){handoff.classList.add('bad');handoff.querySelector('small').textContent='DEGRADED'}}const mode=report.finality==='committed'?(report.post_commit_complete?'COMMITTED':'COMMITTED / DEGRADED'):report.finality==='rejected'?'REJECTED':'QUARANTINED';$('receiverMode').textContent=mode;$('commitChip').textContent='finality '+String(report.finality||'—')}
+function renderReceipt(report){state.lastReceiptId=report.transfer_id||report.object_digest||null;$('receipt').textContent=JSON.stringify(report,null,2);$('evidenceState').textContent=report.finality==='committed'?(report.post_commit_complete?'COMMITTED':'COMMITTED / DEGRADED'):String(report.finality||'REJECTED').toUpperCase();setPipeline(report);if(report.semantic_transfer&&report.semantic_transfer.receiver_dimension){$('dimNumber').textContent=report.semantic_transfer.receiver_dimension;$('dimLabel').textContent=report.semantic_transfer.transfer_method==='exact_space_fast_path'?'exact route-space dimensions':'receiver-native dimensions'}else if(report.receiver_vector){$('dimNumber').textContent=report.receiver_vector.dimension;$('dimLabel').textContent='route-space dimensions';$('normChip').textContent='norm '+Number(report.receiver_vector.l2_norm||0).toFixed(5)}$('digestChip').textContent='digest '+compactDigest(report.object_digest);if(report.stats&&state.frame&&state.frame.vector)drawSpectrum(state.frame.vector);if(report.accepted){state.frameAccepted=true;$('receiveBtn').disabled=true}}
+async function generate(){const b=$('generateBtn');b.disabled=true;$('receiveBtn').disabled=true;try{const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({max_chunk_size:120})});const d=await r.json();if(!r.ok)throw new Error(d.error||'generate failed');state.frame=d;state.frameAccepted=false;drawSpectrum(d.vector);$('normChip').textContent='norm '+Number(d.stats.l2_norm).toFixed(5);$('digestChip').textContent='digest '+compactDigest(d.object_digest);$('receiveBtn').disabled=false;$('reelBtn').disabled=false;$('receipt').textContent='Signed frame ready. It is not receiver-final until Phase B commits.\n\n'+JSON.stringify({object_digest:d.object_digest,bytes:d.raw_frame_hex.length/2,chunks:d.chunks.length,finality:'sender_ready'},null,2);$('evidenceState').textContent='FRAME READY';setPipeline(null)}finally{b.disabled=false}}
+async function receive(){if(!state.frame||state.frameAccepted)return;const b=$('receiveBtn');b.disabled=true;b.textContent='Committing…';try{const r=await fetch('/api/receive_frame',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({raw_frame_hex:state.frame.raw_frame_hex,name:'studio-state.brad'})});const d=await r.json();if(d.receiver)renderReceipt(d.receiver);else $('receipt').textContent=JSON.stringify(d,null,2);if(!d.receiver||!d.receiver.accepted)b.disabled=false}finally{b.textContent='Commit locally'}}
+function showQr(i){if(!state.frame||!state.frame.chunks.length)return;const chunk=state.frame.chunks[i%state.frame.chunks.length];const canvas=QRCodeStandard.createQR(chunk.chunk_str);const stage=$('qrStage');stage.innerHTML='';stage.appendChild(canvas);$('qrMeta').textContent=`${i+1}/${state.frame.chunks.length} · ${chunk.frame_id.slice(0,8)}`}
+function toggleReel(){if(!state.frame)return;if(state.reelTimer){clearInterval(state.reelTimer);state.reelTimer=null;$('reelBtn').textContent='Beam QR reel';return}state.reelIndex=0;showQr(0);$('reelBtn').textContent='Stop reel';state.reelTimer=setInterval(()=>{state.reelIndex=(state.reelIndex+1)%state.frame.chunks.length;showQr(state.reelIndex)},620)}
+async function startCamera(){const box=$('cameraBox');if(state.camera){state.camera.stop();state.camera=null;box.classList.remove('on');$('cameraBtn').textContent='Receive by camera';return}box.classList.add('on');state.camera=new BraidCameraReceiver({video:$('cameraVideo'),canvas:$('cameraCanvas'),scanFps:6,ingest:async text=>{const r=await fetch('/api/ingest_chunk',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chunk_str:text})});const d=await r.json();if(d.receiver){state.frame={vector:d.vector};state.frameAccepted=Boolean(d.receiver.accepted);renderReceipt(d.receiver)}$('qrMeta').textContent=d.is_complete?'OPTICAL COMPLETE':`${d.received_chunks||'…'} CHUNKS`},onStatus:s=>{$('cameraBtn').textContent=s.running?'Stop camera':'Receive by camera'}});try{await state.camera.start()}catch(e){box.classList.remove('on');state.camera=null;$('receipt').textContent='Camera error: '+e.message}}
+function renderSensing(records){const host=$('senseList');if(!records||!records.length){host.innerHTML='<div class="sense-empty">No Braid BLE hints observed in this scan.<br>This does not affect transport availability.</div>';return}host.innerHTML=records.map(r=>{const pct=Math.max(5,Math.min(100,(Number(r.smoothed_rssi)+100)*1.7));return `<div class="sense-item"><div class="sense-line"><b>${escapeHtml(r.label)}</b><em>${escapeHtml(String(r.band||'unknown').toUpperCase())} · ${Number(r.smoothed_rssi).toFixed(2)} dBm</em></div><div class="meter"><i style="width:${pct}%"></i></div></div>`}).join('')}
+async function sense(){const b=$('senseBtn');b.disabled=true;b.textContent='Sensing…';try{const r=await fetch('/api/sensing/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({timeout:3})});const d=await r.json();renderSensing(d.records||[]);if(!r.ok)$('receipt').textContent='Local sensing unavailable: '+(d.message||d.error)}catch(e){$('receipt').textContent='Local sensing error: '+e.message}finally{b.disabled=false;b.textContent='Sense nearby nodes'}}
+async function checkHealth(){const badge=$('fieldReadiness');try{const r=await fetch('/api/health');const d=await r.json();if(r.ok&&d.status==='ready'&&d.storage_ready&&d.qr_engine){badge.classList.add('ok');badge.innerHTML='<span class="status-dot ok"></span>FIELD READY'}else{throw new Error('not ready')}}catch(e){badge.classList.remove('ok');badge.innerHTML='<span class="status-dot"></span>FIELD CHECK FAILED'}}
+async function pollStatus(){try{const r=await fetch('/api/receiver/status');const d=await r.json();const incoming=d.last&&d.last.transfer_id;if(incoming&&incoming!==state.lastReceiptId)renderReceipt(d.last);if(d.sensing)renderSensing(d.sensing)}catch(e){}}
+function commandHtml(item,i){return `<div class="command"><label>${escapeHtml(item.label)}</label><code id="cmd${i}">${escapeHtml(item.command)}</code><button class="copy" data-copy="cmd${i}">COPY</button></div>`}
+function localPolicyText(o){const c=o.cloud_policy||{};if(c.local_only_configuration_detected)return 'remote/cloud markers blocked · cloud-disabled config evidence';return 'remote/cloud markers blocked · server cloud-off not verified'}
+function cameraText(c){if(!c)return 'unknown';return c.opencv_fallback?'browser QR + packaged OpenCV fallback':'browser QR · OpenCV fallback unavailable'}
+function bleText(b){return b&&b.available?'available · explicit scan only':'not available'}
+async function loadEnvironment(){const stateEl=$('envState');try{const r=await fetch('/api/environment');const d=await r.json();if(!r.ok)throw new Error('environment');const p=d.platform||{},o=d.ollama||{},lan=d.lan||{},cam=d.camera||{},ble=d.ble||{},cli=d.cli||{};const embeds=(o.embedding_candidates||[]).length,completions=(o.completion_candidates||[]).length;const ollamaText=o.reachable?`ready · ${(o.models||[]).length} models · ${embeds} embed · ${completions} completion`:'not detected';$('envFacts').innerHTML=`<div class="env-row"><span>machine</span><b>${escapeHtml([p.system,p.machine,p.hostname].filter(Boolean).join(' · '))}</b></div><div class="env-row"><span>LAN</span><b>${escapeHtml(lan.preferred||'loopback only')} : ${escapeHtml(lan.receiver_port||8745)}</b></div><div class="env-row"><span>CLI</span><b>${escapeHtml(cli.display||'braid-client')}</b></div><div class="env-row"><span>Ollama</span><b>${escapeHtml(ollamaText)}</b></div><div class="env-row"><span>local policy</span><b>${escapeHtml(localPolicyText(o))}</b></div><div class="env-row"><span>camera</span><b>${escapeHtml(cameraText(cam))}</b></div><div class="env-row"><span>BLE</span><b>${escapeHtml(bleText(ble))}</b></div><div class="env-row"><span>workspace</span><b>${escapeHtml(d.workspace||'—')}</b></div>`;$('commandList').innerHTML=(d.commands||[]).map(commandHtml).join('')||'<div class="sense-empty">No commands available.</div>';document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{const node=$(btn.dataset.copy);try{await navigator.clipboard.writeText(node.textContent);btn.textContent='COPIED';setTimeout(()=>btn.textContent='COPY',900)}catch(e){btn.textContent='SELECT';}}));stateEl.textContent=o.reachable&&embeds?'LOCAL AI + LAN READY':'LOCAL CORE READY'}catch(e){stateEl.textContent='AUTODETECT DEGRADED';$('commandList').innerHTML='<div class="sense-empty">Local environment probe unavailable. Core Braid functions remain accessible from the bundled CLI.</div>'}}
+$('generateBtn').addEventListener('click',()=>generate().catch(e=>$('receipt').textContent=e.message));$('receiveBtn').addEventListener('click',()=>receive().catch(e=>$('receipt').textContent=e.message));$('reelBtn').addEventListener('click',toggleReel);$('cameraBtn').addEventListener('click',startCamera);$('senseBtn').addEventListener('click',sense);
+$('summarizeBtn').addEventListener('click',()=>summarizeContext());$('sendContextBtn').addEventListener('click',()=>sendContext());$('refreshPeersBtn').addEventListener('click',()=>loadContextPeers(true));$('peerSelect').addEventListener('change',()=>{const selected=$('peerSelect').selectedOptions[0];state.contextPeerName=selected&&selected.dataset.name||'';updateContextControls()});$('contextSource').addEventListener('input',()=>{invalidateContextSummary($('contextSummary').value?'Source changed — summarize again before sending.':'Human review required before send.');setCounter('contextBytes','contextSource')});$('contextSummary').addEventListener('input',()=>{const bytes=setCounter('summaryBytes','contextSummary');state.contextSummaryReady=Boolean($('contextSummary').value.trim())&&bytes<=state.contextMaxBytes;$('summaryMeta').classList.toggle('ready',state.contextSummaryReady);$('summaryMeta').textContent=state.contextSummaryReady?'Locally edited · this exact text will be signed':'Human review required.';updateContextControls()});$('contextFile').addEventListener('change',async event=>{const file=event.target.files&&event.target.files[0];if(!file)return;if(file.size>65536){$('summarySourceState').textContent='File refused: local text input is bounded before reading.';event.target.value='';return}try{const text=await file.text();$('contextSource').value=text;invalidateContextSummary(`Loaded ${file.name}. Summarize before sending.`);setCounter('contextBytes','contextSource')}catch(error){$('summarySourceState').textContent='Unable to read local file: '+error.message}finally{event.target.value=''}});$('contextDisclosure').addEventListener('click',()=>{const node=$('contextReceiptJson'),open=node.classList.toggle('on');$('contextDisclosure').textContent=open?'HIDE TECHNICAL RECEIPT':'SHOW TECHNICAL RECEIPT'});
+checkHealth();loadEnvironment();loadContextConfig().then(()=>loadContextPeers(true));updateContextControls();pollStatus();setInterval(pollStatus,5000);
+</script>
+</body></html>

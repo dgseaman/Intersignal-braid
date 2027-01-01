@@ -1,0 +1,36 @@
+.drop-window { margin:0; background:#edf5fb; }
+#braidDrop {
+  position:fixed; right:16px; top:70px; z-index:90; width:min(370px,calc(100vw - 32px));
+  max-height:calc(100dvh - 86px); overflow:auto; box-sizing:border-box; color:#18364c;
+  font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:linear-gradient(155deg,#e0f0ff,#f5fcfa 280px,#fff 450px);
+  border:1px solid #c4dce9; border-radius:20px; box-shadow:0 16px 50px #071e3740;
+  color-scheme:light; overflow-wrap:anywhere;
+}
+.drop-window #braidDrop { position:static; width:100%; max-height:none; min-height:100dvh; border:none; border-radius:0; box-shadow:none }
+#braidDrop [hidden], #braidDrop[hidden] { display:none }
+#braidDrop :is(header,footer,.endDrop) { display:flex; align-items:center; gap:8px; padding:14px 18px; border-bottom:1px solid #d6e5ef }
+#braidDrop header svg { width:28px; color:#1666ab }
+#braidDrop h2 { font:650 19px/1.3 -apple-system,sans-serif; margin:0 auto 0 0; letter-spacing:-.55px; color:#163955 }
+#braidDrop button { background:transparent; border:0; padding:6px; font:600 12px/1.4 -apple-system,sans-serif; color:#115e9e; cursor:pointer; border-radius:7px }
+#braidDrop button:hover { background:#d6ebfa }
+#braidDrop button:disabled { opacity:.56; cursor:default }
+#braidDrop #closeDrop { font-size:22px; line-height:1 }
+#braidDrop section { padding:18px 20px 0 }
+#braidDrop label { display:block; font-size:10px; letter-spacing:1.5px; font-weight:700; color:#446582 }
+#braidDrop select { width:100%; margin:7px 0; padding:10px; border:1px solid #bdd6e7; border-radius:9px; background:white; color:#163955; font:inherit }
+#braidDrop #routeInfo { color:#256557; font-size:12px }
+#braidDrop #permitDrop { padding-left:0 }
+#braidDrop #zoneDrop { display:grid; gap:5px; width:100%; margin:12px 0; padding:27px 8px; background:linear-gradient(140deg,#e3f3ff,#dcf7e9); border:1.5px dashed #4884ac; border-radius:14px }
+#braidDrop #zoneDrop:is(.over,:hover):enabled { background:#c4f3dc; border-color:#147655 }
+#zoneDrop strong { font-size:18px }
+#braidDrop :is(p,small,.endDrop,#filesDrop) { font-size:12px; line-height:1.5; color:#506879; margin:0 }
+#braidDrop #statusDrop { white-space:pre-line; margin-top:8px; color:#195974; font-weight:550; font-size:13px }
+#braidDrop :is(footer,.endDrop) { justify-content:space-between; padding-block:9px }
+#braidDrop #filesDrop { padding:12px 18px }
+#braidDrop article { padding:8px 0; border-bottom:1px solid #dfebf2 }
+#braidDrop article strong { display:block; color:#153752; font-size:14px }
+#braidDrop summary { cursor:pointer }
+#braidDrop details { font-size:11px; margin:4px 0 }
+#braidDrop article button { padding:5px 9px 5px 0 }
+#braidDrop article button:last-child { color:#9e3d36 }
